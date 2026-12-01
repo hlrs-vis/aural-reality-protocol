@@ -93,4 +93,58 @@ service TMTService {
   rpc GetUIState(Empty) returns (UIState) {
     option (rpc_id) = 21;
   }
+
+  rpc ListAuxiliaryAssets(Empty) returns (AuxiliaryAssetList) {
+    option (rpc_id) = 22;
+  }
+  rpc GetAuxiliaryAsset(Id) returns (AuxiliaryAssetInfo) {
+    option (rpc_id) = 23;
+  }
+  rpc DownloadAuxiliaryAsset(Id) returns (AuxiliaryAssetBlob) {
+    option (rpc_id) = 24;
+  }
+  rpc UploadAuxiliaryAsset(AuxiliaryAssetUpload) returns (Id) {
+    option (rpc_id) = 25;
+  }
+  rpc UpdateAuxiliaryAsset(AuxiliaryAssetUpdate) returns (AuxiliaryAssetInfo) {
+    option (rpc_id) = 26;
+  }
+  rpc DeleteAuxiliaryAsset(Id) returns (Empty) {
+    option (rpc_id) = 27;
+  }
+}
+
+message AuxiliaryAssetSummary {
+  string uuid = 1;
+  string sha256 = 2;  // Lowercase hexadecimal digest of the file contents.
+  string filename = 3;
+  uint64 size_bytes = 4;
+}
+
+message AuxiliaryAssetList {
+  repeated AuxiliaryAssetSummary assets = 1;
+}
+
+message AuxiliaryAssetInfo {
+  AuxiliaryAssetSummary asset = 1;
+  string name = 2;
+  string description = 3;
+}
+
+message AuxiliaryAssetBlob {
+  bytes contents = 1;
+}
+
+message AuxiliaryAssetUpload {
+  string filename = 1;  // Single filename within aux. Existing files are never replaced.
+  bytes contents = 2;
+  string name = 3;
+  string description = 4;
+}
+
+message AuxiliaryAssetUpdate {
+  string uuid = 1;
+  bytes contents = 2;  // Required. Explicitly send empty bytes for a zero-byte replacement.
+  string name = 3;  // Omit to keep the current name.
+  string description = 4;  // Omit to keep the current description.
 }
